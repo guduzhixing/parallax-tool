@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="210" viewBox="0 0 980 210">
+<rect width="980" height="210" rx="16" fill="#0d1117"/>
+<circle cx="34" cy="34" r="8" fill="#ff5f57"/><circle cx="62" cy="34" r="8" fill="#febc2e"/><circle cx="90" cy="34" r="8" fill="#28c840"/>
+<text x="490" y="40" fill="#8b949e" text-anchor="middle" font-family="ui-monospace,monospace" font-size="16">deterministic numeral gate</text>
+<text x="36" y="86" fill="#8b949e" font-family="ui-monospace,Menlo,monospace" font-size="19">source pack:  ... 250亿 ...</text>
+<text x="36" y="114" fill="#f85149" font-family="ui-monospace,Menlo,monospace" font-size="19">script draft: ... 2500亿 ...   &lt;- model slipped a digit</text>
+<text x="36" y="142" fill="#e6edf3" font-family="ui-monospace,Menlo,monospace" font-size="19">$ parallax run</text>
+<text x="36" y="170" fill="#f85149" font-family="ui-monospace,Menlo,monospace" font-size="19">  BLOCKED: numeral not traceable to source pack: 2500亿</text>
+<text x="36" y="198" fill="#3fb950" font-family="ui-monospace,Menlo,monospace" font-size="19">  fix the script to match the source — the gate does not bend</text>
+</svg>

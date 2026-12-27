@@ -3,10 +3,15 @@
 **Yesterday's frontier tech, explained like it matters — a deep, reviewed,
 narrated daily briefing you generate yourself.**
 
-[简体中文](README.zh-CN.md) · Live example: https://yunyu-x.github.io/parallax/
+[![Stars](https://img.shields.io/github/stars/guduzhixing/parallax-tool?style=social)](https://github.com/guduzhixing/parallax-tool/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-<!-- Screenshot placeholder: add docs/screenshot-site.png (episode page) and
-     docs/screenshot-terminal.png (parallax run --mock output) before launch. -->
+[简体中文](README.zh-CN.md) · 🎧 [Live example — real daily episodes](https://yunyu-x.github.io/parallax/)
+
+![Offline mock demo](docs/terminal-demo.svg)
+
+![Numeral gate blocks an untraceable figure](docs/gate-demo.svg)
 
 Most AI news tools are radars: they collect, score, and summarize. Parallax
 is the opposite bet — fewer topics, explained properly. Every episode picks
@@ -19,7 +24,7 @@ gates block any numeral that can't be traced to a source.
 ## Quick start (3 steps)
 
 ```bash
-pip install parallax-tool        # or: pip install -e . from a clone
+pip install git+https://github.com/guduzhixing/parallax-tool.git
 parallax init                    # writes parallax.json
 parallax run --mock              # offline demo, no API key needed
 ```
@@ -39,7 +44,7 @@ and set the `OPENAI_API_KEY` secret.
 Or let your coding agent set it up:
 
 ```bash
-npx skills add <owner>/parallax --skill parallax -g
+npx skills add guduzhixing/parallax-tool --skill parallax -g
 ```
 
 ## How it works
@@ -75,10 +80,16 @@ variables only; nothing secret lives in the repo.
 
 ## Status
 
-MVP extracted from a production pipeline that has published daily since
-2025-11 (see the live example). Collector and TTS are intentionally minimal
+MVP extracted from a production pipeline publishing daily episodes
+since November 2026 (see the live example). Collector and TTS are intentionally minimal
 in this release; the editorial method — plan, three layers, gates, review —
 is the product. Issues and PRs welcome.
+
+## ⭐ Star it if this is your kind of briefing
+
+If you want fewer topics explained properly — with every numeral traceable
+to a source — a star helps other builders find Parallax, and tells us to
+keep hardening the collector and TTS. Issues and PRs welcome.
 
 ## License
 

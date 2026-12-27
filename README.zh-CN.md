@@ -2,10 +2,15 @@
 
 **把昨天的前沿科技讲透——你自己生成的深度综述播客，经审稿、带音频。**
 
-[English](README.md) · 线上样例：https://yunyu-x.github.io/parallax/
+[![Stars](https://img.shields.io/github/stars/guduzhixing/parallax-tool?style=social)](https://github.com/guduzhixing/parallax-tool/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-<!-- 截图占位：发布前补 docs/screenshot-site.png（期次页）与
-     docs/screenshot-terminal.png（parallax run --mock 输出）。 -->
+[English](README.md) · 🎧 [线上样例——真实每日节目](https://yunyu-x.github.io/parallax/)
+
+![离线 mock 演示](docs/terminal-demo.svg)
+
+![数字门禁拦截溯源不到的数字](docs/gate-demo.svg)
 
 多数 AI 新闻工具是雷达：采集、打分、摘要。Parallax 押相反的方向——
 题材更少，讲得更透。每期只定**一个主问题**和**三个深讲**，每个深讲
@@ -16,7 +21,7 @@
 ## 快速开始（三步）
 
 ```bash
-pip install parallax-tool        # 或克隆后 pip install -e .
+pip install git+https://github.com/guduzhixing/parallax-tool.git
 parallax init                    # 生成 parallax.json
 parallax run --mock              # 离线演示，不需要 API Key
 ```
@@ -33,7 +38,7 @@ parallax run                     # 昨日素材 -> output/<日期>/
 想用 GitHub Actions 定时跑：把 `examples/daily.yml.disabled` 复制到你仓库的
 `.github/workflows/daily.yml`，并设置 `OPENAI_API_KEY` secret。
 
-也可以让编码智能体帮你装：`npx skills add <owner>/parallax --skill parallax -g`
+也可以让编码智能体帮你装：`npx skills add guduzhixing/parallax-tool --skill parallax -g`
 
 ## 与新闻雷达类工具的区别
 
@@ -49,6 +54,11 @@ parallax run                     # 昨日素材 -> output/<日期>/
 
 ## 状态与许可证
 
-MVP 抽自 2025-11 起每日生产的真实流水线（见线上样例）。采集与 TTS
+MVP 抽自 2026 年 11 月起每日生产的真实流水线（见线上样例）。采集与 TTS
 在本版刻意保持最小，编辑方法——计划、三层、门禁、审稿——才是产品。
+## ⭐ 觉得对路就点个 Star
+
+想要题材更少、讲得更透、每个数字都能溯源的简报，Star 能帮更多人
+找到 Parallax，也告诉我们继续把采集与 TTS 做硬。欢迎 Issue 与 PR。
+
 MIT 许可证。
