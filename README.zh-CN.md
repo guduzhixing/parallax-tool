@@ -30,6 +30,9 @@ parallax doctor
 parallax run                     # 昨日素材 -> output/<日期>/
 ```
 
+想用 GitHub Actions 定时跑：把 `examples/daily.yml.disabled` 复制到你仓库的
+`.github/workflows/daily.yml`，并设置 `OPENAI_API_KEY` secret。
+
 也可以让编码智能体帮你装：`npx skills add <owner>/parallax --skill parallax -g`
 
 ## 与新闻雷达类工具的区别

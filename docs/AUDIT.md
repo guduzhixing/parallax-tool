@@ -19,7 +19,7 @@
 |---|---|---|
 | MiniMax 订阅 Key + Anthropic 协议 | 生产 cron/连接器 | OpenAI 兼容接口，Key 走环境变量 |
 | Muse avocado TTS 声线 | tts_local.py、cron | 可选 edge-tts（extras），默认 none |
-| Muse cron 调度与交付对话 | 定时任务 | CLI + 可选 GitHub Actions 示例 |
+| Muse cron 调度与交付对话 | 定时任务 | CLI + 可选 GitHub Actions 示例（examples/daily.yml.disabled，启用时复制到 .github/workflows/daily.yml） |
 | 五本账/台账/私人记忆 | memory/、archive/ | 不进包；锚点机制留作 roadmap |
 | GitHub PAT 发布助手 | git_publish.py、连接器 | 不进包；产出静态文件，用户自选托管 |
 | X 热点/经典共读/学科书栏目 | x-archive 等 | 不进 MVP，属节目内容非工具 |

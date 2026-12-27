@@ -1,0 +1,20 @@
+# Optional GitHub Actions example. To enable scheduled runs, copy this file
+# to .github/workflows/daily.yml in your repo and set the OPENAI_API_KEY secret.
+name: Parallax daily episode
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 07:00 Asia/Shanghai
+  workflow_dispatch:
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install .
+      - run: parallax run
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: episode, path: output/ }

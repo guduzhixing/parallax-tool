@@ -32,6 +32,10 @@ parallax doctor
 parallax run                     # yesterday's sources -> output/<date>/
 ```
 
+To run it on a schedule with GitHub Actions, copy
+`examples/daily.yml.disabled` to `.github/workflows/daily.yml` in your repo
+and set the `OPENAI_API_KEY` secret.
+
 Or let your coding agent set it up:
 
 ```bash
