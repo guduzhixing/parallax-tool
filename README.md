@@ -21,6 +21,9 @@ numbers) → frontier (limits, counter-arguments, what would falsify it).
 A second model reviews the script against the source pack, and deterministic
 gates block any numeral that can't be traced to a source.
 
+**30-second tour:** yesterday's sources → 1 main question + 3 deep dives →
+second-model review + numeral gates → spoken script, audio, static site.
+
 ## Quick start (3 steps)
 
 ```bash
@@ -84,6 +87,38 @@ Use a radar to scan. Use Parallax to understand.
 review model (use a *different* model for review — that's the point), TTS
 engine, source categories, language, output dir. Keys come from environment
 variables only; nothing secret lives in the repo.
+
+## FAQ
+
+**Do I need an API key?** Not to try it — `parallax run --mock` runs the
+full skeleton offline with no key. A real episode needs any
+OpenAI-compatible endpoint (OpenAI / DeepSeek / MiniMax / local vLLM).
+
+**What does it cost?** Parallax is MIT and free. You pay only your model
+provider: one episode is a handful of LLM calls (plan, write, review), so
+cost depends on the model you pick — a cheap model for writing plus a
+different one for review is the intended setup.
+
+**Does it support Chinese?** Yes — the production pipeline publishes in
+Chinese daily (see the live example), and this README has a
+[简体中文版](README.zh-CN.md). Set `language` in `parallax.json`.
+
+**How is this different from Horizon / news radars?** Radars scan many
+items and summarize; Parallax explains few topics properly — one question,
+three layered deep dives, second-model review, and gates that block
+untraceable numerals. Use a radar to scan, Parallax to understand.
+
+**Can I run it on a schedule?** Yes — copy `examples/daily.yml.disabled`
+to `.github/workflows/daily.yml` in your repo and set the
+`OPENAI_API_KEY` secret, or run `parallax run` from cron.
+
+## Roadmap
+
+- [ ] PyPI package (`pip install parallax-tool`)
+- [ ] Richer collectors (more source types, dedup across days)
+- [ ] Better TTS voices and two-host dialogue mode
+- [ ] Anchor tracking: revisit past claims when new evidence lands
+- [ ] More languages and topic packs
 
 ## Status
 

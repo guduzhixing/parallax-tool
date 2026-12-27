@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1b2a52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1080" cy="120" r="3" fill="#ffffff" opacity="0.8"/>
+  <circle cx="980" cy="200" r="2" fill="#ffffff" opacity="0.6"/>
+  <circle cx="1150" cy="300" r="2.5" fill="#ffffff" opacity="0.7"/>
+  <circle cx="900" cy="90" r="2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="120" cy="540" r="2.5" fill="#ffffff" opacity="0.5"/>
+  <circle cx="1180" cy="500" r="3" fill="#ffd166" opacity="0.9"/>
+  <text x="90" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="110" fill="#ffffff">🌌 Parallax</text>
+  <text x="94" y="275" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#c9d6ff">Yesterday's frontier tech,</text>
+  <text x="94" y="330" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#c9d6ff">explained like it matters.</text>
+  <text x="94" y="430" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#8fa8e8">1 main question · 3 deep dives · second-model review</text>
+  <text x="94" y="478" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#8fa8e8">Every numeral traceable to its source.</text>
+  <rect x="90" y="520" width="560" height="56" rx="10" fill="#16224a" stroke="#3d5aa8"/>
+  <text x="112" y="557" font-family="Menlo, Consolas, monospace" font-size="26" fill="#9fe8b1">$ parallax run --mock</text>
+  <text x="700" y="557" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#ffd166">no API key · MIT</text>
+</svg>
