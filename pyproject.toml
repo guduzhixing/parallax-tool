@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parallax-tool"
+version = "0.1.0"
+description = "Turn yesterday's frontier-tech sources into a deep, reviewed, narrated daily briefing — not another shallow summary radar."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Parallax contributors" }]
+keywords = ["podcast", "briefing", "arxiv", "llm", "tts", "news", "agent"]
+dependencies = []
+
+[project.optional-dependencies]
+tts = ["edge-tts>=6.1"]
+
+[project.scripts]
+parallax = "parallax_tool.cli:main"
+
+[project.urls]
+Homepage = "https://yunyu-x.github.io/parallax/"
+
+[tool.setuptools.packages.find]
+where = ["src"]

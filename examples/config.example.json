@@ -1,0 +1,1 @@
+{"language":"zh","llm":{"api_key_env":"OPENAI_API_KEY","base_url":"https://api.openai.com/v1","model":"gpt-4o-mini","review_model":"gpt-4o"},"output_dir":"output","sources":{"arxiv_categories":["cs.AI","cs.LG","cs.CL","cs.RO"],"rss":["https://deepmind.google/blog/rss.xml","https://openai.com/news/rss.xml"]},"tts":{"engine":"none","speed":105,"voice":"zh-CN-XiaoxiaoNeural"}}
