@@ -15,11 +15,22 @@ DEFAULTS = {
     "output_dir": "output",
 }
 
+class ConfigError(RuntimeError):
+    pass
+
 def load_config(path: str | None = None) -> dict:
     cfg = json.loads(json.dumps(DEFAULTS))
     p = Path(path) if path else Path("parallax.json")
+    if path and not p.exists():
+        raise ConfigError(f"config file not found: {path}")
     if p.exists():
-        user = json.loads(p.read_text(encoding="utf-8"))
+        try:
+            user = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise ConfigError(f"{p} is not valid JSON: {e}. "
+                              "Fix it or delete it and re-run: parallax init") from None
+        if not isinstance(user, dict):
+            raise ConfigError(f"{p} must contain a JSON object")
         for k, v in user.items():
             if isinstance(v, dict) and isinstance(cfg.get(k), dict):
                 cfg[k].update(v)

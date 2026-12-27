@@ -74,10 +74,24 @@ def _mock_script(sources: list[dict], day: str) -> str:
     return "\n".join(lines)
 
 def run(cfg: dict, mock: bool = False, day: str | None = None) -> Path:
+    if day:
+        try:
+            date.fromisoformat(day)
+        except ValueError:
+            raise SystemExit(f"invalid --date {day!r}: use YYYY-MM-DD") from None
     day = day or (date.today() - timedelta(days=1)).isoformat()
+    if not mock and not api_key(cfg):
+        raise SystemExit(f"missing API key: set ${cfg['llm']['api_key_env']} "
+                         "(or try the offline demo: parallax run --mock)")
     out = Path(cfg["output_dir"]) / day
     out.mkdir(parents=True, exist_ok=True)
+    if not mock:
+        llm.check_key(cfg["llm"]["base_url"], api_key(cfg))
+    print("collecting sources..." if not mock else "mock mode: bundled example sources")
     sources = MOCK_SOURCES if mock else _collect(cfg, day)
+    if not sources:
+        raise SystemExit("no sources collected — check network and "
+                         "sources.arxiv_categories in parallax.json, then retry")
     pack = _pack_text(sources)
     (out / "source_pack.md").write_text(pack, encoding="utf-8")
 
@@ -88,8 +102,6 @@ def run(cfg: dict, mock: bool = False, day: str | None = None) -> Path:
         review = "PASS (mock — no model called)"
     else:
         key = api_key(cfg)
-        if not key:
-            raise SystemExit(f"missing API key: set ${cfg['llm']['api_key_env']}")
         base, model = cfg["llm"]["base_url"], cfg["llm"]["model"]
         plan_raw = llm.chat(base, key, model, PROMPT_PLAN.format(pack=pack))
         plan = json.loads(plan_raw[plan_raw.find("{"):plan_raw.rfind("}") + 1])
@@ -109,6 +121,7 @@ def run(cfg: dict, mock: bool = False, day: str | None = None) -> Path:
         encoding="utf-8")
     _render_site(out, day, script)
     print(f"episode written to {out} (verify: {'PASS' if not issues else issues})")
+    print(f"open {out / 'index.html'} in a browser, or read {out / 'script.md'}")
     return out
 
 def _collect(cfg: dict, day: str) -> list[dict]:

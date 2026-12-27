@@ -26,6 +26,13 @@ parallax init                    # 生成 parallax.json
 parallax run --mock              # 离线演示，不需要 API Key
 ```
 
+> 需要 Python 3.10+。若 `pip install` 报 externally-managed-environment
+> （Ubuntu/Debian/Homebrew），改用 venv 或 pipx：
+> `pipx install git+https://github.com/guduzhixing/parallax-tool.git`
+> Windows（PowerShell）：用 `py -m pip install ...`，Key 用
+> `$env:OPENAI_API_KEY="..."` 设置。
+
+
 真实生产：配置任意 OpenAI 兼容接口（OpenAI / DeepSeek / MiniMax /
 本地 vLLM 均可），Key 走环境变量：
 

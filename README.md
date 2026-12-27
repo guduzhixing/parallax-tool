@@ -29,6 +29,13 @@ parallax init                    # writes parallax.json
 parallax run --mock              # offline demo, no API key needed
 ```
 
+> Python 3.10+. If `pip install` says "externally-managed-environment"
+> (Ubuntu/Debian/Homebrew), use a venv or pipx instead:
+> `pipx install git+https://github.com/guduzhixing/parallax-tool.git`
+> Windows (PowerShell): use `py -m pip install ...` and set the key with
+> `$env:OPENAI_API_KEY="..."`.
+
+
 For a real episode, set any OpenAI-compatible endpoint and key:
 
 ```bash
