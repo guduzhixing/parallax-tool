@@ -5,6 +5,8 @@
 [![Stars](https://img.shields.io/github/stars/guduzhixing/parallax-tool?style=social)](https://github.com/guduzhixing/parallax-tool/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![最新发布](https://img.shields.io/github/v/release/guduzhixing/parallax-tool?label=Release)](https://github.com/guduzhixing/parallax-tool/releases/latest)
+[![欢迎 PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [English](README.md) · 🎧 [线上样例——真实每日节目](https://yunyu-x.github.io/parallax/)
 
@@ -21,13 +23,14 @@
 **30 秒看懂：** 昨日素材 → 1 个主问题 + 3 个深讲 → 异构审稿 + 数字门禁 →
 口播稿、音频、静态站。
 
-## 快速开始（三步）
+## 快速开始（两步，不需要 API Key）
 
 ```bash
 pip install git+https://github.com/guduzhixing/parallax-tool.git
-parallax init                    # 生成 parallax.json
-parallax run --mock              # 离线演示，不需要 API Key
+parallax run --mock              # 离线演示一期，无需配置和 Key
 ```
+
+产出在 `output/<日期>/`，打开其中的 `index.html` 或读 `script.md`。
 
 > 需要 Python 3.10+。若 `pip install` 报 externally-managed-environment
 > （Ubuntu/Debian/Homebrew），改用 venv 或 pipx：
@@ -40,6 +43,7 @@ parallax run --mock              # 离线演示，不需要 API Key
 本地 vLLM 均可），Key 走环境变量：
 
 ```bash
+parallax init                    # 生成 parallax.json
 export OPENAI_API_KEY=...
 parallax doctor
 parallax run                     # 昨日素材 -> output/<日期>/

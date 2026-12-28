@@ -6,6 +6,8 @@ narrated daily briefing you generate yourself.**
 [![Stars](https://img.shields.io/github/stars/guduzhixing/parallax-tool?style=social)](https://github.com/guduzhixing/parallax-tool/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Latest release](https://img.shields.io/github/v/release/guduzhixing/parallax-tool?label=Release)](https://github.com/guduzhixing/parallax-tool/releases/latest)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [简体中文](README.zh-CN.md) · 🎧 [Live example — real daily episodes](https://yunyu-x.github.io/parallax/)
 
@@ -24,13 +26,15 @@ gates block any numeral that can't be traced to a source.
 **30-second tour:** yesterday's sources → 1 main question + 3 deep dives →
 second-model review + numeral gates → spoken script, audio, static site.
 
-## Quick start (3 steps)
+## Quick start (2 steps, no API key)
 
 ```bash
 pip install git+https://github.com/guduzhixing/parallax-tool.git
-parallax init                    # writes parallax.json
-parallax run --mock              # offline demo, no API key needed
+parallax run --mock              # offline demo episode, no config or key needed
 ```
+
+That writes a sample episode to `output/<date>/` — open its `index.html`
+or read `script.md`.
 
 > Python 3.10+. If `pip install` says "externally-managed-environment"
 > (Ubuntu/Debian/Homebrew), use a venv or pipx instead:
@@ -42,6 +46,7 @@ parallax run --mock              # offline demo, no API key needed
 For a real episode, set any OpenAI-compatible endpoint and key:
 
 ```bash
+parallax init                    # writes parallax.json
 export OPENAI_API_KEY=...        # or DeepSeek / MiniMax / local vLLM, see parallax.json
 parallax doctor
 parallax run                     # yesterday's sources -> output/<date>/
