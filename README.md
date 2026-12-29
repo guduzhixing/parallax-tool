@@ -26,7 +26,16 @@ gates block any numeral that can't be traced to a source.
 **30-second tour:** yesterday's sources → 1 main question + 3 deep dives →
 second-model review + numeral gates → spoken script, audio, static site.
 
-## Quick start (2 steps, no API key)
+## Quick start (no API key)
+
+Zero-install, if you have [uv](https://docs.astral.sh/uv/) — one line,
+nothing lands in your Python environment (zero runtime dependencies):
+
+```bash
+uvx --from git+https://github.com/guduzhixing/parallax-tool.git parallax run --mock
+```
+
+Or install it (2 steps):
 
 ```bash
 pip install git+https://github.com/guduzhixing/parallax-tool.git
@@ -116,6 +125,14 @@ untraceable numerals. Use a radar to scan, Parallax to understand.
 **Can I run it on a schedule?** Yes — copy `examples/daily.yml.disabled`
 to `.github/workflows/daily.yml` in your repo and set the
 `OPENAI_API_KEY` secret, or run `parallax run` from cron.
+
+## Development
+
+No runtime dependencies; tests use only the standard library:
+
+```bash
+python -m unittest discover -s tests -v   # numeral gates + offline mock smoke test
+```
 
 ## Roadmap
 

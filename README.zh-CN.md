@@ -23,7 +23,16 @@
 **30 秒看懂：** 昨日素材 → 1 个主问题 + 3 个深讲 → 异构审稿 + 数字门禁 →
 口播稿、音频、静态站。
 
-## 快速开始（两步，不需要 API Key）
+## 快速开始（不需要 API Key）
+
+有 [uv](https://docs.astral.sh/uv/) 的话零安装一行试（零运行时依赖，
+不污染你的 Python 环境）：
+
+```bash
+uvx --from git+https://github.com/guduzhixing/parallax-tool.git parallax run --mock
+```
+
+或两步安装：
 
 ```bash
 pip install git+https://github.com/guduzhixing/parallax-tool.git
@@ -85,6 +94,14 @@ Parallax 把少数题材讲透——一个主问题、三个三层深讲、异�
 **能定时跑吗？** 能——把 `examples/daily.yml.disabled` 复制到你仓库的
 `.github/workflows/daily.yml` 并设置 `OPENAI_API_KEY` secret，
 或用 cron 跑 `parallax run`。
+
+## 开发
+
+零运行时依赖，测试只用标准库：
+
+```bash
+python -m unittest discover -s tests -v   # 数字门禁 + 离线 mock 冒烟
+```
 
 ## 路线图
 

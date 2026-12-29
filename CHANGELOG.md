@@ -3,6 +3,14 @@
 All notable changes to Parallax are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer.
 
+## [Unreleased]
+
+### Added
+- Zero-install try-out via `uvx --from git+https://github.com/guduzhixing/parallax-tool.git parallax run --mock` (verified end to end; zero runtime dependencies)
+- Test suite (`tests/`, standard library only): numeral-traceability gates
+  including the 250亿→2500亿 inflation case, plus an offline mock smoke test
+- PyPI-ready project metadata: classifiers and Repository/Issues/Changelog URLs
+
 ## [0.1.0] - 2026-12-27
 
 First public release, extracted from a production pipeline publishing daily
