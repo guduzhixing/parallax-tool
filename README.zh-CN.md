@@ -63,6 +63,34 @@ parallax run                     # 昨日素材 -> output/<日期>/
 
 也可以让编码智能体帮你装：`npx skills add guduzhixing/parallax-tool --skill parallax -g`
 
+## 你会得到什么
+
+每次运行产出一期自包含的节目文件夹，可读、可听、可直接发布：
+
+```text
+output/<日期>/
+├── source_pack.md   # 素材包：每个数字都必须能溯源到这里
+├── plan.json        # 1 个主问题 + 3 个深讲
+├── script.md        # 口播稿（基础 → 机制 → 边界）
+├── review.md        # 第二个模型对照素材包的审稿记录
+└── index.html       # 静态节目页，可直接上 GitHub Pages
+```
+
+数字门禁不过，节目不发布——把数字改回与 `source_pack.md` 一致再重跑。
+真实每日节目样例：[yunyu-x.github.io/parallax](https://yunyu-x.github.io/parallax/)。
+
+## 工作原理
+
+```mermaid
+flowchart LR
+    A[采集<br/>arXiv · RSS · 博客] --> B[编辑计划<br/>1 个主问题 + 3 个深讲]
+    B --> C[写稿<br/>基础 → 机制 → 边界]
+    C --> D[确定性门禁<br/>数字可溯源 · 限定词保留]
+    D --> E[独立审稿<br/>第二个模型]
+    E --> F[TTS 音频<br/>可选]
+    E --> G[静态站<br/>GitHub Pages 就绪]
+```
+
 ## 与新闻雷达类工具的区别
 
 | | 新闻雷达（如 Horizon） | Parallax |

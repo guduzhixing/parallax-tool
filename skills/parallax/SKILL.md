@@ -12,7 +12,11 @@ with a second model, render a static page.
 
 ## Setup
 
-1. `pip install git+https://github.com/guduzhixing/parallax-tool.git` (or clone and `pip install -e .`)
+1. Zero-install demo first (needs [uv](https://docs.astral.sh/uv/)):
+   `uvx --from git+https://github.com/guduzhixing/parallax-tool.git parallax run --mock`
+   For real episodes install it:
+   `pip install git+https://github.com/guduzhixing/parallax-tool.git`
+   (or clone and `pip install -e .`; zero runtime dependencies, Python 3.10+)
 2. `parallax init` — writes `parallax.json`
 3. Ask the user which OpenAI-compatible endpoint/model to use and have them
    export the key themselves (e.g. `OPENAI_API_KEY`). Never ask for the key

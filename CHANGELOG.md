@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow 
 ## [Unreleased]
 
 ### Added
+- README "What you get" episode-folder tour (English + 简体中文, the latter
+  also gains the how-it-works diagram); agent skill now leads with the
+  zero-install `uvx` demo; `examples/config.example.json` pretty-printed
 - Zero-install try-out via `uvx --from git+https://github.com/guduzhixing/parallax-tool.git parallax run --mock` (verified end to end; zero runtime dependencies)
 - Test suite (`tests/`, standard library only): numeral-traceability gates
   including the 250亿→2500亿 inflation case, plus an offline mock smoke test

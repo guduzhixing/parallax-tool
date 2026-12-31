@@ -71,6 +71,24 @@ Or let your coding agent set it up:
 npx skills add guduzhixing/parallax-tool --skill parallax -g
 ```
 
+## What you get
+
+Each run writes one self-contained episode folder you can read, listen to,
+or publish as-is:
+
+```text
+output/<date>/
+├── source_pack.md   # the collected sources every number must trace back to
+├── plan.json        # 1 main question + 3 deep dives
+├── script.md        # spoken script (basics → mechanism → frontier)
+├── review.md        # second-model review against the source pack
+└── index.html       # static episode page, GitHub Pages-ready
+```
+
+No episode is published when the numeral gates fail — fix the figure to
+match `source_pack.md` and re-run. A real, daily-published example lives
+at [yunyu-x.github.io/parallax](https://yunyu-x.github.io/parallax/).
+
 ## How it works
 
 ```mermaid
